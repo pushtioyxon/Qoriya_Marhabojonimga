@@ -32,7 +32,7 @@
             border: 1px solid rgba(255, 255, 255, 0.8);
             animation: fadeIn 1.2s ease-out;
             margin: 19px auto;
-            
+            box-sizing: border-box;
         }
 
         .icon {
@@ -89,6 +89,40 @@
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        /* ----- TELEFONLAR UCHUN MOSLASHUV (Media Queries) ----- */
+        @media screen and (max-width: 480px) {
+            .card {
+                padding: 25px 20px; /* Telefonlarda chetidagi bo'shliqni qisqartirish */
+                border-radius: 15px;
+            }
+
+            .icon {
+                font-size: 45px;
+            }
+
+            h1 {
+                font-size: 22px; /* Sarlavhani biroz kichraytirish */
+            }
+
+            p.message {
+                font-size: 15px;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+
+            .quote {
+                font-size: 16px;
+                padding: 12px 15px;
+                margin-bottom: 25px;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 15px;
+                width: 100%; /* Tugma telefonda to'liq kenglikni egallashi uchun */
+            }
+        }
     </style>
 </head>
 <body>
@@ -126,7 +160,6 @@
 
                 var particleCount = 50 * (timeLeft / duration);
                 
-                // Confetti ranglari pushti, to'q pushti va oq ranglarga o'zgartirildi
                 var confettiColors = ['#f29ae5', '#d81b60', '#ffffff'];
 
                 confetti(Object.assign({}, defaults, { particleCount,
